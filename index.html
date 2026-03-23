@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sara – Your Personal Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Animated BG -->
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- ─── Sidebar ─── -->
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <div class="avatar" id="avatarEl">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Face -->
+              <circle cx="40" cy="40" r="38" fill="url(#faceGrad)"/>
+              <!-- Hair -->
+              <ellipse cx="40" cy="18" rx="21" ry="12" fill="#6A3B2C"/>
+              <rect x="19" y="14" width="8" height="28" rx="4" fill="#6A3B2C"/>
+              <rect x="53" y="14" width="8" height="28" rx="4" fill="#6A3B2C"/>
+              <!-- Eyes -->
+              <ellipse cx="31" cy="38" rx="5" ry="6" fill="white"/>
+              <ellipse cx="49" cy="38" rx="5" ry="6" fill="white"/>
+              <circle cx="32" cy="39" r="3" fill="#3730a3"/>
+              <circle cx="50" cy="39" r="3" fill="#3730a3"/>
+              <circle cx="33" cy="38" r="1" fill="white"/>
+              <circle cx="51" cy="38" r="1" fill="white"/>
+              <!-- Nose -->
+              <path d="M38 44 Q40 48 42 44" stroke="#c97b63" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Smile -->
+              <path d="M32 52 Q40 59 48 52" stroke="#c97b63" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Blush -->
+              <ellipse cx="26" cy="50" rx="5" ry="3" fill="#f9a8c9" opacity="0.5"/>
+              <ellipse cx="54" cy="50" rx="5" ry="3" fill="#f9a8c9" opacity="0.5"/>
+              <defs>
+                <radialGradient id="faceGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fde2c8"/>
+                  <stop offset="100%" stop-color="#f4b98a"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div class="status-dot" id="statusDot"></div>
+      </div>
+
+      <h1 class="sara-name">Sara</h1>
+      <p class="sara-tagline">Your Personal AI Friend ✨</p>
+
+      <div class="mood-chip" id="moodChip">
+        <span class="mood-icon">😊</span>
+        <span class="mood-text">Happy &amp; Ready</span>
+      </div>
+
+      <!-- Quick Actions -->
+      <nav class="quick-actions">
+        <button class="qa-btn active" data-tab="chat" onclick="switchTab('chat')">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat
+        </button>
+        <button class="qa-btn" data-tab="tasks" onclick="switchTab('tasks')">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tasks
+        </button>
+        <button class="qa-btn" data-tab="notes" onclick="switchTab('notes')">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Notes
+        </button>
+        <button class="qa-btn" data-tab="reminders" onclick="switchTab('reminders')">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Reminders
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="time-display" id="timeDisplay"></div>
+        <div class="date-display" id="dateDisplay"></div>
+      </div>
+    </aside>
+
+    <!-- ─── Main Area ─── -->
+    <main class="main-area">
+
+      <!-- ══ CHAT TAB ══ -->
+      <section class="tab-panel active" id="tab-chat">
+        <div class="panel-header">
+          <div>
+            <h2>Hey there, <span class="highlight">Sir!</span> 👋</h2>
+            <p class="panel-sub">Sara is listening — what's up?</p>
+          </div>
+          <button class="clear-btn" onclick="clearChat()">Clear Chat</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <!-- Messages inserted here -->
+        </div>
+
+        <div class="chat-input-area">
+          <div class="typing-indicator" id="typingIndicator" style="display:none">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="input-row">
+            <button class="mic-btn" id="micBtn" onclick="toggleMic()" title="Voice input">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <input
+              type="text"
+              id="userInput"
+              class="chat-input"
+              placeholder="Talk to Sara… or type here 😊"
+              onkeydown="handleKey(event)"
+              autocomplete="off"
+            />
+            <button class="send-btn" onclick="sendMessage()">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ TASKS TAB ══ -->
+      <section class="tab-panel" id="tab-tasks">
+        <div class="panel-header">
+          <div>
+            <h2>Your <span class="highlight">Tasks</span> 📋</h2>
+            <p class="panel-sub">Stay on top of everything, Sir!</p>
+          </div>
+          <button class="add-btn" onclick="openAddTask()">+ Add Task</button>
+        </div>
+
+        <div class="add-task-form" id="addTaskForm" style="display:none">
+          <input type="text" id="taskInput" placeholder="What needs to be done?" class="form-input"/>
+          <select id="taskPriority" class="form-select">
+            <option value="low">🟢 Low</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+          <div class="form-btns">
+            <button class="save-btn" onclick="addTask()">Save</button>
+            <button class="cancel-btn" onclick="closeAddTask()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="tasks-grid" id="tasksGrid">
+          <!-- Tasks inserted here -->
+        </div>
+        <div class="empty-state" id="taskEmpty">
+          <div class="empty-icon">📭</div>
+          <p>No tasks yet! Add one above, Sir 😊</p>
+        </div>
+      </section>
+
+      <!-- ══ NOTES TAB ══ -->
+      <section class="tab-panel" id="tab-notes">
+        <div class="panel-header">
+          <div>
+            <h2>Quick <span class="highlight">Notes</span> 📝</h2>
+            <p class="panel-sub">Jot down anything, Sir!</p>
+          </div>
+          <button class="add-btn" onclick="addNote()">+ New Note</button>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="empty-state" id="noteEmpty">
+          <div class="empty-icon">🗒️</div>
+          <p>No notes yet! Hit "New Note" to start, Sir 😊</p>
+        </div>
+      </section>
+
+      <!-- ══ REMINDERS TAB ══ -->
+      <section class="tab-panel" id="tab-reminders">
+        <div class="panel-header">
+          <div>
+            <h2>Your <span class="highlight">Reminders</span> ⏰</h2>
+            <p class="panel-sub">I'll keep you posted, Sir!</p>
+          </div>
+          <button class="add-btn" onclick="openAddReminder()">+ Set Reminder</button>
+        </div>
+
+        <div class="add-task-form" id="addReminderForm" style="display:none">
+          <input type="text" id="reminderText" placeholder="Reminder message…" class="form-input"/>
+          <input type="datetime-local" id="reminderTime" class="form-input"/>
+          <div class="form-btns">
+            <button class="save-btn" onclick="addReminder()">Set</button>
+            <button class="cancel-btn" onclick="closeAddReminder()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="tasks-grid" id="remindersGrid"></div>
+        <div class="empty-state" id="reminderEmpty">
+          <div class="empty-icon">🔔</div>
+          <p>No reminders set yet, Sir! Let Sara help you remember 😊</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
